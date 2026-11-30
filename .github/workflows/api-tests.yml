@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Підняти KVYT
-        run: make lesson 9
+        run: make up
 
       - uses: actions/setup-python@v7
         with:
@@ -26,7 +26,6 @@ jobs:
         run: pip install pytest httpx
 
       - name: Quality gate — купівля
-        continue-on-error: true
         run: pytest tests/test_purchase.py -v --junitxml=reports/gate.xml
 
       - name: Нові тести — тільки попередження
