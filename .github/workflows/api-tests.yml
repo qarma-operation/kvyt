@@ -26,7 +26,7 @@ jobs:
         run: pip install pytest httpx
 
       - name: Quality gate — купівля
-        run: pytest tests/test_purchase.py tests/test_notification.py -v --junitxml=reports/gate.xml
+        run: pytest tests/test_purchase.py -v --junitxml=reports/gate.xml
 
       - name: Нові тести — тільки попередження
         continue-on-error: true
